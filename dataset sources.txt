@@ -1,0 +1,8 @@
+# Labelled Pokemon voor self training computer vision model
+
+https://www.kaggle.com/datasets/lantian773030/pokemonclassification/data
+https://www.kaggle.com/datasets/noodulz/pokemon-dataset-1000
+
+# Overig
+
+https://www.kaggle.com/datasets/abcsds/pokemon

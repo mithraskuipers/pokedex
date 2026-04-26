@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokédex</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <h1 class="page-title">&#x25B6; Pokédex</h1>
+
+  <!-- Data source + dataset selector -->
+  <div class="selector-bar">
+    <div class="selector-row">
+      <label>DATA SOURCE</label>
+      <select id="source-select" title="Select data source"></select>
+    </div>
+    <div class="selector-row version-row" id="version-row">
+      <label>GAME VERSION</label>
+      <select id="dataset-select" title="Select Pokémon game version"></select>
+    </div>
+  </div>
+
+  <!-- Pokédex Device -->
+  <div class="pokedex-device">
+
+    <!-- Corner screws (decorative) -->
+    <div class="screw tl"></div>
+    <div class="screw tr"></div>
+    <div class="screw bl"></div>
+    <div class="screw br"></div>
+
+    <!-- ── TOP PANEL ──────────────────────────────────────── -->
+    <div class="top-panel">
+
+      <!-- Indicator lights -->
+      <div class="indicator-row">
+        <div class="light-big" title="Pokédex power indicator"></div>
+        <div class="light-small red"></div>
+        <div class="light-small yellow"></div>
+        <div class="light-small green"></div>
+        <!-- Voice toggle -->
+        <button id="voice-toggle" class="voice-btn" title="Toggle Pokédex voice (off)" aria-pressed="false">
+          <span class="voice-icon">&#128264;</span>
+          <span class="voice-label">VOICE</span>
+        </button>
+      </div>
+
+      <!-- Screen + Info side by side -->
+      <div class="screen-container">
+
+        <!-- LCD Screen -->
+        <div class="screen-wrap">
+          <div id="screen-sprite"></div>
+        </div>
+
+        <!-- Info panel -->
+        <div class="info-panel">
+          <div class="pokemon-header">
+            <div id="pokemon-number">#----</div>
+            <div id="pokemon-name">---</div>
+          </div>
+
+          <div id="type-badges"></div>
+
+          <div id="pokemon-meta"></div>
+
+          <div class="abilities-row">
+            <span class="data-label">ABILITIES</span>
+            <span id="abilities-text">—</span>
+          </div>
+
+          <div id="stat-bars"></div>
+
+        </div>
+
+      </div><!-- /screen-container -->
+
+      <!-- Pokédex description (full width, below screen row) -->
+      <div id="pokemon-description"></div>
+
+      <!-- Status bar -->
+      <div id="status-bar" class="status-bar"></div>
+
+    </div><!-- /top-panel -->
+
+    <!-- ── BOTTOM PANEL ────────────────────────────────────── -->
+    <div class="bottom-panel">
+
+      <!-- Numeric Keypad -->
+      <div class="keypad-area">
+        <div class="keypad-display-wrap">
+          <div id="keypad-display">----</div>
+        </div>
+
+        <div class="keypad-grid">
+          <!-- Row 1 -->
+          <button class="keypad-btn" data-digit="1">1</button>
+          <button class="keypad-btn" data-digit="2">2</button>
+          <button class="keypad-btn" data-digit="3">3</button>
+          <!-- Row 2 -->
+          <button class="keypad-btn" data-digit="4">4</button>
+          <button class="keypad-btn" data-digit="5">5</button>
+          <button class="keypad-btn" data-digit="6">6</button>
+          <!-- Row 3 -->
+          <button class="keypad-btn" data-digit="7">7</button>
+          <button class="keypad-btn" data-digit="8">8</button>
+          <button class="keypad-btn" data-digit="9">9</button>
+          <!-- Row 4 -->
+          <button class="keypad-btn action" id="keypad-clear" title="Clear">CLR</button>
+          <button class="keypad-btn" data-digit="0">0</button>
+          <button class="keypad-btn action" id="keypad-backspace" title="Backspace">&#9003;</button>
+          <!-- GO -->
+          <button class="keypad-btn go-btn" id="keypad-go">GO &#9654;</button>
+        </div>
+      </div>
+
+      <!-- Navigation + Search -->
+      <div class="nav-search-area">
+
+        <!-- D-Pad style prev / counter / next -->
+        <div class="nav-dpad">
+          <button class="nav-btn prev" id="btn-prev" title="Previous Pokémon">&#9664;</button>
+          <div id="nav-counter">— / —</div>
+          <button class="nav-btn next" id="btn-next" title="Next Pokémon">&#9654;</button>
+        </div>
+
+        <!-- Search bar -->
+        <div class="search-bar">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search… name, type, hp>80…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="search-btn" title="Search">&#128269;</button>
+          <button id="search-clear" title="Clear search">&#10005;</button>
+        </div>
+
+        <!-- Search hints -->
+        <div class="search-hints">
+          Examples: &nbsp; pikachu &nbsp;|&nbsp; fire flying &nbsp;|&nbsp; hp&gt;100 &nbsp;|&nbsp; att&gt;=120 spd&gt;90
+        </div>
+
+        <!-- Search results -->
+        <div id="search-results"></div>
+
+      </div><!-- /nav-search-area -->
+
+    </div><!-- /bottom-panel -->
+
+  </div><!-- /pokedex-device -->
+
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

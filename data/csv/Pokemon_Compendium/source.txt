@@ -1,0 +1,1 @@
+https://www.kaggle.com/datasets/noeyislearning/pokdex?select=pokemon_sm.csv

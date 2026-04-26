@@ -1,0 +1,986 @@
+/* ============================================================
+   Pokédex Web App — Main Stylesheet
+   Aesthetic: Retro-hardware realism. The device IS a Pokédex.
+   Font: "Press Start 2P" for pixel flavour + Rajdhani for data
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap");
+
+/* ── CSS Variables ─────────────────────────────────────────── */
+:root {
+    --dex-red: #cc1111;
+    --dex-red-dark: #991010;
+    --dex-red-light: #ee3333;
+    --dex-red-shine: #ff6666;
+    --dex-body: #d41515;
+    --dex-hinge: #444;
+    --dex-screen-bg: #0a0a12;
+    --dex-screen-glow: #1a3a2a;
+    --dex-lcd-green: #88ff99;
+    --dex-lcd-dim: #336644;
+    --panel-bg: #1e1e2e;
+    --panel-border: #383860;
+    --text-bright: #e8f4ee;
+    --text-muted: #8899aa;
+    --btn-yellow: #f5c518;
+    --btn-blue: #3366dd;
+    --btn-green: #22aa44;
+    --btn-red: #cc2222;
+    --keypad-bg: #222;
+    --keypad-btn: #333;
+    --keypad-shadow: #111;
+    --radius-dex: 24px;
+    --radius-screen: 8px;
+    --shadow-dex: 0 20px 60px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Reset & Base ──────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    min-height: 100vh;
+    background: #0d0d1a;
+    background-image:
+        radial-gradient(ellipse 80% 60% at 50% 0%, #1a0a0a 0%, transparent 70%),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 39px,
+            rgba(255, 255, 255, 0.015) 40px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 39px,
+            rgba(255, 255, 255, 0.015) 40px
+        );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 24px 16px 40px;
+    font-family: "Rajdhani", sans-serif;
+    color: var(--text-bright);
+}
+
+/* ── Page Title ────────────────────────────────────────────── */
+.page-title {
+    font-family: "Press Start 2P", monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--dex-red-light);
+    text-shadow: 0 0 20px rgba(204, 17, 17, 0.6);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+/* ── Dataset / Source Selector Bar ────────────────────────── */
+.selector-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    width: 680px;
+    min-width: 680px;
+    max-width: 680px;
+}
+
+.selector-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+    padding: 6px 14px 6px 18px;
+    width: 100%;
+}
+
+.selector-row label {
+    font-family: "Press Start 2P", monospace;
+    font-size: 7px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    white-space: nowrap;
+    min-width: 80px;
+}
+
+.selector-row select {
+    background: transparent;
+    border: none;
+    color: var(--dex-lcd-green);
+    font-family: "Share Tech Mono", monospace;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+    padding: 2px 4px;
+    flex: 1;
+}
+
+.selector-row select option {
+    background: #111;
+    color: #eee;
+}
+
+.selector-row select option:disabled {
+    color: #555;
+}
+
+/* Version row hidden when source has no sub-selection */
+.selector-row.version-row.hidden {
+    display: none;
+}
+
+/* ── Pokédex Device Shell ──────────────────────────────────── */
+.pokedex-device {
+    width: 680px;
+    min-width: 680px;
+    max-width: 680px;
+    background: var(--dex-body);
+    border-radius: var(--radius-dex) var(--radius-dex) 20px 20px;
+    box-shadow: var(--shadow-dex);
+    position: relative;
+    overflow: hidden;
+
+    /* Plastic texture */
+    background-image:
+        radial-gradient(
+            ellipse 60% 30% at 30% 10%,
+            rgba(255, 255, 255, 0.18),
+            transparent
+        ),
+        linear-gradient(
+            175deg,
+            var(--dex-red-light) 0%,
+            var(--dex-body) 30%,
+            var(--dex-red-dark) 100%
+        );
+}
+
+/* Top hinge / hinge line */
+.pokedex-device::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--dex-red-shine);
+    border-radius: var(--radius-dex) var(--radius-dex) 0 0;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ── Top Panel (screen area) ─────────────────────────────── */
+.top-panel {
+    padding: 24px 22px 18px;
+    border-bottom: 4px solid var(--dex-red-dark);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Blue indicator lights row */
+.indicator-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.light-big {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #88ccff, #2266cc, #0033aa);
+    box-shadow:
+        0 0 10px rgba(80, 140, 255, 0.8),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.light-small {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.3);
+}
+.light-small.red {
+    background: #ff4444;
+    box-shadow: 0 0 5px #ff2222;
+}
+.light-small.yellow {
+    background: #ffcc00;
+    box-shadow: 0 0 5px #ffaa00;
+}
+.light-small.green {
+    background: #44ff66;
+    box-shadow: 0 0 5px #22cc44;
+}
+
+/* Screen container */
+.screen-container {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+/* ── Main LCD Screen ─────────────────────────────────────── */
+.screen-wrap {
+    flex: 0 0 200px;
+    width: 200px;
+    min-width: 200px;
+    max-width: 200px;
+    background: #111;
+    border-radius: var(--radius-screen);
+    padding: 8px;
+    box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.8),
+        0 0 0 2px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(136, 255, 153, 0.05);
+    border: 2px solid #111;
+    position: relative;
+    /* Lock height so the panel never resizes */
+    height: 200px;
+    min-height: 200px;
+    max-height: 200px;
+}
+
+.screen-wrap::before {
+    content: "";
+    position: absolute;
+    /* Glare only covers the top-left quadrant and fades to transparent —
+     no hard edge, so no dark strip artifact */
+    top: 10px;
+    left: 10px;
+    width: 40%;
+    height: 40%;
+    background: radial-gradient(
+        ellipse at 0% 0%,
+        rgba(255, 255, 255, 0.09),
+        transparent 80%
+    );
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+#screen-sprite {
+    width: 184px;
+    height: 184px;
+    min-width: 184px;
+    min-height: 184px;
+    max-width: 184px;
+    max-height: 184px;
+    background: var(--dex-screen-bg);
+    border-radius: 4px;
+    /* Hide any overflow so nothing bleeds outside the box */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Sprite placeholder (pokéball) */
+.sprite-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    /* Prevent the placeholder from ever growing beyond its parent */
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.sprite-placeholder.empty {
+    background: var(--dex-screen-bg);
+}
+.sprite-placeholder.empty span {
+    font-size: 48px;
+    color: var(--dex-lcd-dim);
+    font-family: "Press Start 2P", monospace;
+}
+
+/* Mini pokéball SVG */
+.sprite-pokeball {
+    width: 80px;
+    height: 80px;
+    position: relative;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+.pb-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+}
+.pb-band {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 6px;
+    transform: translateY(-50%);
+    background: #1a1a1a;
+    z-index: 2;
+}
+.pb-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: #e8e8e8;
+}
+.pb-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #fff, #ccc);
+    border: 3px solid #1a1a1a;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+}
+
+/* ── Info Panel (right of screen) ────────────────────────── */
+.info-panel {
+    flex: 1;
+    min-width: 0; /* critical: prevents flex child from overflowing */
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pokemon-header {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#pokemon-number {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 2px;
+}
+
+#pokemon-name {
+    font-family: "Press Start 2P", monospace;
+    font-size: 12px;
+    color: #fff;
+    text-shadow: 0 0 12px rgba(255, 255, 200, 0.4);
+    line-height: 1.5;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+#type-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.type-badge {
+    font-family: "Rajdhani", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    text-transform: uppercase;
+}
+
+/* Abilities */
+.abilities-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.abilities-row .data-label {
+    font-size: 9px;
+    font-family: "Press Start 2P", monospace;
+    color: #99aabb;
+}
+#abilities-text {
+    font-size: 12px;
+    font-family: "Share Tech Mono", monospace;
+    color: var(--dex-lcd-green);
+    line-height: 1.4;
+}
+
+/* ── Stat Bars ────────────────────────────────────────────── */
+#stat-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-row {
+    display: grid;
+    grid-template-columns: 52px 1fr 32px;
+    align-items: center;
+    gap: 6px;
+}
+
+.stat-label {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 9px;
+    color: #99aabb;
+    text-align: right;
+}
+
+.stat-bar-bg {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    box-shadow: 0 0 4px currentColor;
+}
+
+.stat-value {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 10px;
+    color: var(--text-bright);
+    text-align: right;
+}
+
+/* ── Bottom Panel ─────────────────────────────────────────── */
+.bottom-panel {
+    padding: 18px 22px 22px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 0 0 20px 20px;
+    border-top: 2px solid rgba(0, 0, 0, 0.3);
+}
+
+/* ── Keypad ───────────────────────────────────────────────── */
+.keypad-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+.keypad-display-wrap {
+    background: #0a1a0e;
+    border: 2px solid #1a3a22;
+    border-radius: 6px;
+    padding: 6px 10px;
+    text-align: center;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+#keypad-display {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 20px;
+    color: var(--dex-lcd-green);
+    letter-spacing: 4px;
+    text-shadow: 0 0 8px var(--dex-lcd-green);
+}
+
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.keypad-btn {
+    width: 42px;
+    height: 38px;
+    background: linear-gradient(145deg, #3a3a3a, #222);
+    border: 1px solid #444;
+    border-bottom: 3px solid #111;
+    border-radius: 6px;
+    color: #ddd;
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    cursor: pointer;
+    transition:
+        transform 0.08s,
+        border-bottom 0.08s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.keypad-btn:active,
+.keypad-btn.pressed {
+    transform: translateY(2px);
+    border-bottom: 1px solid #111;
+}
+
+.keypad-btn:hover {
+    background: linear-gradient(145deg, #444, #2a2a2a);
+}
+
+.keypad-btn.action {
+    font-size: 7px;
+    color: #aaa;
+}
+
+.keypad-btn.go-btn {
+    grid-column: span 3;
+    width: 100%;
+    background: linear-gradient(145deg, #225522, #113311);
+    border-color: #336633;
+    color: #66ff88;
+    letter-spacing: 1px;
+}
+
+/* ── Navigation & Search Area ─────────────────────────────── */
+.nav-search-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* D-Pad style navigation */
+.nav-dpad {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.nav-btn {
+    background: linear-gradient(145deg, #3a3a3a, #222);
+    border: 1px solid #444;
+    border-bottom: 3px solid #111;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 16px;
+    width: 44px;
+    height: 36px;
+    flex: 0 0 44px;
+    cursor: pointer;
+    transition:
+        transform 0.08s,
+        border-bottom 0.08s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.nav-btn:active {
+    transform: translateY(2px);
+    border-bottom: 1px solid #111;
+}
+.nav-btn:hover {
+    background: linear-gradient(145deg, #484848, #2e2e2e);
+}
+
+/* no grid-column needed in flex layout */
+.nav-btn.prev {
+}
+.nav-btn.next {
+}
+
+#nav-counter {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 11px;
+    color: #ccdde8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-width: 60px;
+    line-height: 1.3;
+    white-space: pre; /* keeps "1 /\n1025" on two lines if needed */
+}
+
+/* ── Search Bar ───────────────────────────────────────────── */
+.search-bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+#search-input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #334;
+    border-radius: 6px;
+    padding: 7px 10px;
+    color: var(--text-bright);
+    font-family: "Share Tech Mono", monospace;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#search-input:focus {
+    border-color: #558;
+    box-shadow: 0 0 8px rgba(100, 100, 200, 0.3);
+}
+#search-input::placeholder {
+    color: #778;
+}
+
+.search-bar button {
+    background: #223;
+    border: 1px solid #446;
+    border-radius: 6px;
+    color: #aad;
+    font-size: 13px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.search-bar button:hover {
+    background: #335;
+}
+
+/* ── Search Results Dropdown ──────────────────────────────── */
+#search-results {
+    display: none;
+    flex-direction: column;
+    max-height: 200px;
+    overflow-y: auto;
+    background: #0d0d18;
+    border: 1px solid #334;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+#search-results.visible {
+    display: flex;
+}
+
+.result-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    cursor: pointer;
+    transition: background 0.12s;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.result-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.result-no {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 10px;
+    color: #99bbcc;
+    width: 38px;
+}
+
+.result-name {
+    font-weight: 600;
+    font-size: 13px;
+    flex: 1;
+}
+
+.result-types {
+    display: flex;
+    gap: 4px;
+}
+
+.mini-badge {
+    font-size: 8px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 8px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.no-results {
+    padding: 12px;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ── Search hints ────────────────────────────────────────── */
+.search-hints {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 9px;
+    color: #8aadcc;
+    line-height: 1.6;
+    padding: 0 2px;
+}
+
+/* ── Status Bar ───────────────────────────────────────────── */
+.status-bar {
+    height: 14px;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 9px;
+    color: transparent;
+    transition: color 0.2s;
+    padding: 0 4px;
+    text-align: center;
+}
+.status-bar.loading {
+    color: var(--dex-lcd-green);
+    animation: blink 1s infinite;
+}
+.status-bar.error {
+    color: #ff6655;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* ── Decorative screws ────────────────────────────────────── */
+.screw {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #666, #222);
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.15),
+        0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.screw::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 15%;
+    right: 15%;
+    height: 1.5px;
+    background: rgba(0, 0, 0, 0.5);
+    transform: translateY(-50%) rotate(45deg);
+}
+.screw.tl {
+    top: 10px;
+    left: 10px;
+}
+.screw.tr {
+    top: 10px;
+    right: 10px;
+}
+.screw.bl {
+    bottom: 10px;
+    left: 10px;
+}
+.screw.br {
+    bottom: 10px;
+    right: 10px;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 5px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #334;
+    border-radius: 3px;
+}
+
+/* ── Pokémon Sprite Image ─────────────────────────────────── */
+.pokemon-sprite {
+    /* Fill exactly the screen area — no padding so the image doesn't clip */
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    filter: drop-shadow(0 0 10px rgba(136, 255, 153, 0.35));
+    /* No padding here — the screen-wrap padding already provides the bezel */
+    display: block;
+}
+
+/* ── Meta row (genus, gen, height, weight, badges) ────────── */
+#pokemon-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.meta-item {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 10px;
+    color: #aabbcc;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+
+.meta-lbl {
+    font-size: 8px;
+    color: #99aabb;
+    margin-right: 3px;
+}
+
+.meta-badge {
+    font-family: "Press Start 2P", monospace;
+    font-size: 6px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+}
+.meta-badge.legendary {
+    background: #442200;
+    color: #ffaa44;
+    border: 1px solid #884400;
+}
+.meta-badge.mythical {
+    background: #220044;
+    color: #cc88ff;
+    border: 1px solid #660099;
+}
+
+/* ── Pokédex Description ──────────────────────────────────── */
+#pokemon-description {
+    display: none;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 10px;
+    line-height: 1.6;
+    color: #c8ddd0;
+    background: rgba(0, 0, 0, 0.3);
+    border-left: 2px solid var(--dex-lcd-dim);
+    border-radius: 0 4px 4px 0;
+    padding: 8px 10px;
+    margin-top: 12px;
+    width: 100%;
+    max-height: 80px;
+    overflow-y: auto;
+}
+#pokemon-description.visible {
+    display: block;
+}
+
+/* ── Voice Toggle Button ─────────────────────────────────── */
+.voice-btn {
+    margin-left: auto; /* push to right side of indicator row */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    background: linear-gradient(145deg, #2a2a2a, #181818);
+    border: 1px solid #444;
+    border-bottom: 3px solid #111;
+    border-radius: 8px;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition:
+        background 0.15s,
+        border-color 0.15s,
+        transform 0.08s,
+        border-bottom 0.08s;
+    color: #778;
+}
+
+.voice-btn:active {
+    transform: translateY(2px);
+    border-bottom: 1px solid #111;
+}
+.voice-btn:hover {
+    background: linear-gradient(145deg, #383838, #222);
+    color: #aab;
+}
+
+.voice-btn.active {
+    background: linear-gradient(145deg, #0d2a14, #071a0c);
+    border-color: #336633;
+    border-bottom-color: #1a3a1a;
+    color: var(--dex-lcd-green);
+    box-shadow: 0 0 8px rgba(136, 255, 153, 0.25);
+}
+
+.voice-icon {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.voice-label {
+    font-family: "Press Start 2P", monospace;
+    font-size: 5px;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 720px) {
+    .pokedex-device,
+    .selector-bar {
+        width: 100% !important;
+        min-width: unset !important;
+        max-width: 100% !important;
+    }
+    .screen-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .screen-wrap {
+        flex: none;
+        /* On mobile keep the screen square and centred */
+        width: 200px !important;
+        height: 200px !important;
+        min-width: 200px !important;
+        min-height: 200px !important;
+        max-width: 200px !important;
+        max-height: 200px !important;
+    }
+    #screen-sprite {
+        width: 184px !important;
+        height: 184px !important;
+        min-width: 184px !important;
+        min-height: 184px !important;
+        max-width: 184px !important;
+        max-height: 184px !important;
+    }
+    .info-panel {
+        height: auto !important;
+        min-height: unset !important;
+        max-height: unset !important;
+        width: 100%;
+    }
+    .bottom-panel {
+        flex-direction: column;
+    }
+    .nav-dpad {
+        width: 100%;
+        justify-content: center;
+    }
+    .nav-btn {
+        width: 44px;
+        flex: 0 0 44px;
+    }
+}
